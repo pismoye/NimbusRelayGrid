@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cyber-bg: #03091A;
+  --color-cyber-primary: #FF8C42;
+  --color-cyber-accent: #22C55E;
+  --color-cyber-locked: #94A3B8;
+  --color-cyber-reveal: #FACC15;
+  --color-cyber-result: #38BDF8;
+  --color-cyber-cancel: #EF4444;
+  --color-cyber-push: #F97316;
+  --color-cyber-card: #0D1526;
+  --color-cyber-input: #1E293B;
+
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-cyber-bg text-white font-sans antialiased;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@layer utilities {
+  .animate-slideIn {
+    animation: slideIn 0.3s ease-out;
+  }
+}
